@@ -5,10 +5,15 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/routes/page_transitions.dart';
 import '../../../core/widgets/error_view.dart';
+
 import '../../providers/auth_provider.dart';
 import '../../providers/evidence_provider.dart';
 import '../../providers/capture_provider.dart';
+
 import '../../widgets/evidence_card.dart';
+import '../../widgets/glass_background.dart';
+import '../../widgets/glass_card.dart';
+
 import '../capture/test_kit_selection_screen.dart';
 import '../history/history_screen.dart';
 import '../history/deleted_evidence_screen.dart';
@@ -29,6 +34,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<EvidenceProvider>().load();
@@ -97,7 +103,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (officer == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Officer session not found. Please log in again.'),
+          content: Text(
+            'Officer session not found. Please log in again.',
+          ),
         ),
       );
       return;
@@ -120,7 +128,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 16),
             const Text(
               'Reason for archiving',
-              style: TextStyle(fontWeight: FontWeight.w600),
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -141,7 +151,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           FilledButton(
             onPressed: () {
               final value = reasonController.text.trim();
+
               if (value.isEmpty) return;
+
               Navigator.pop(dialogContext, value);
             },
             child: const Text('Archive'),
@@ -183,7 +195,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not archive evidence: $e')),
+        SnackBar(
+          content: Text('Could not archive evidence: $e'),
+        ),
       );
     }
   }
@@ -193,7 +207,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Sign Out'),
-        content: const Text('Are you sure you want to end this session?'),
+        content: const Text(
+          'Are you sure you want to end this session?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -203,7 +219,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text(
               'Sign Out',
-              style: TextStyle(color: AppColors.positive),
+              style: TextStyle(
+                color: AppColors.positive,
+              ),
             ),
           ),
         ],
@@ -225,7 +243,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Sign out failed. Please try again.'),
+            content: Text(
+              'Sign out failed. Please try again.',
+            ),
           ),
         );
       }
@@ -239,169 +259,221 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final recent = evidence.records.take(5).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: RefreshIndicator(
-        color: AppColors.accent,
-        onRefresh: () => context.read<EvidenceProvider>().load(),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(
-              child: _DashboardHeader(
-                officerName: officer?.fullName ?? 'Officer',
-                rank: officer?.rank ?? '',
-                onLogout: _confirmLogout,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _StatCard(
-                        icon: Icons.folder_copy_outlined,
-                        label: 'Total Records',
-                        value: '${evidence.totalCount}',
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _StatCard(
-                        icon: Icons.today_outlined,
-                        label: 'Today',
-                        value: '${evidence.todayCount}',
-                        color: AppColors.negative,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _StatCard(
-                        icon: Icons.assignment_late_outlined,
-                        label: 'Positive',
-                        value: '${evidence.positiveCount}',
-                        color: AppColors.positive,
-                      ),
-                    ),
-                  ],
+      backgroundColor: AppColors.primaryDark,
+      body: GlassBackground(
+        child: RefreshIndicator(
+          color: AppColors.accent,
+          onRefresh: () => context.read<EvidenceProvider>().load(),
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: _DashboardHeader(
+                  officerName: officer?.fullName ?? 'Officer',
+                  rank: officer?.rank ?? '',
+                  onLogout: _confirmLogout,
                 ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-                child: _NewCaptureCta(onTap: _startNewCapture),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 30, 20, 12),
-                child: Row(
-                  children: [
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Evidence Records',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                          SizedBox(height: 3),
-                          Text(
-                            'Recently captured field evidence',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (_selectionMode) ...[
-                      TextButton(
-                        onPressed: recent.isEmpty
-                            ? null
-                            : () => _selectAll(recent),
-                        child: Text(
-                          _selectedRecordIds.length == recent.length
-                              ? 'Deselect'
-                              : 'Select All',
+
+              // EVIDENCE STATISTICS
+
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    20, 22, 20, 0,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _StatCard(
+                          icon: Icons.folder_copy_outlined,
+                          label: 'Total Records',
+                          value: '${evidence.totalCount}',
+                          color: AppColors.accentLight,
                         ),
                       ),
-                      TextButton(
-                        onPressed: _selectedRecordIds.isEmpty
-                            ? null
-                            : _confirmDeleteSelected,
-                        child: Text(
-                          'Archive (${_selectedRecordIds.length})',
-                          style: const TextStyle(
-                            color: AppColors.positive,
-                          ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _StatCard(
+                          icon: Icons.today_outlined,
+                          label: 'Today',
+                          value: '${evidence.todayCount}',
+                          color: AppColors.successOnDark,
                         ),
                       ),
-                      IconButton(
-                        tooltip: 'Cancel selection',
-                        onPressed: _toggleSelectionMode,
-                        icon: const Icon(Icons.close),
-                      ),
-                    ] else ...[
-                      PopupMenuButton<String>(
-                        tooltip: 'Evidence options',
-                        onSelected: (value) {
-                          if (value == 'history') _openHistory();
-                          if (value == 'archive') _openArchive();
-                          if (value == 'select') {
-                            _toggleSelectionMode();
-                          }
-                        },
-                        itemBuilder: (context) => const [
-                          PopupMenuItem(
-                            value: 'history',
-                            child: Text('View all evidence'),
-                          ),
-                          PopupMenuItem(
-                            value: 'archive',
-                            child: Text('Permanent archive'),
-                          ),
-                          PopupMenuItem(
-                            value: 'select',
-                            child: Text('Select records'),
-                          ),
-                        ],
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(
-                            Icons.more_horiz_rounded,
-                            color: AppColors.textPrimary,
-                          ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _StatCard(
+                          icon: Icons.assignment_late_outlined,
+                          label: 'Positive',
+                          value: '${evidence.positiveCount}',
+                          color: AppColors.dangerOnDark,
                         ),
                       ),
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
-            _RecentEvidenceList(
-              status: evidence.status,
-              evidenceProvider: evidence,
-              selectionMode: _selectionMode,
-              selectedIds: _selectedRecordIds,
-              onToggleRecord: _toggleRecord,
-            ),
-            const SliverToBoxAdapter(
-              child: SizedBox(height: 30),
-            ),
-          ],
+
+              // NEW EVIDENCE CAPTURE
+
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    20, 22, 20, 0,
+                  ),
+                  child: _NewCaptureCta(
+                    onTap: _startNewCapture,
+                  ),
+                ),
+              ),
+
+              // EVIDENCE SECTION HEADER
+
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    20, 30, 20, 12,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Evidence Records',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.textOnDark,
+                                  ),
+                                ),
+                                SizedBox(height: 3),
+                                Text(
+                                  'Recently captured field evidence',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: AppColors.textMutedOnDark,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          if (!_selectionMode)
+                            PopupMenuButton<String>(
+                              tooltip: 'Evidence options',
+                              onSelected: (value) {
+                                if (value == 'history') {
+                                  _openHistory();
+                                }
+
+                                if (value == 'archive') {
+                                  _openArchive();
+                                }
+
+                                if (value == 'select') {
+                                  _toggleSelectionMode();
+                                }
+                              },
+                              itemBuilder: (context) => const [
+                                PopupMenuItem(
+                                  value: 'history',
+                                  child: Text('View all evidence'),
+                                ),
+                                PopupMenuItem(
+                                  value: 'archive',
+                                  child: Text('Permanent archive'),
+                                ),
+                                PopupMenuItem(
+                                  value: 'select',
+                                  child: Text('Select records'),
+                                ),
+                              ],
+                              icon: const Icon(
+                                Icons.more_horiz_rounded,
+                                color: AppColors.textOnDark,
+                              ),
+                            ),
+                        ],
+                      ),
+
+                      if (_selectionMode)
+                        Wrap(
+                          crossAxisAlignment:
+                              WrapCrossAlignment.center,
+                          children: [
+                            TextButton(
+                              onPressed: recent.isEmpty
+                                  ? null
+                                  : () => _selectAll(recent),
+                              style: TextButton.styleFrom(
+                                foregroundColor:
+                                    AppColors.accentLight,
+                              ),
+                              child: Text(
+                                _selectedRecordIds.length ==
+                                        recent.length
+                                    ? 'Deselect'
+                                    : 'Select All',
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: _selectedRecordIds.isEmpty
+                                  ? null
+                                  : _confirmDeleteSelected,
+                              style: TextButton.styleFrom(
+                                foregroundColor:
+                                    AppColors.dangerOnDark,
+                              ),
+                              child: Text(
+                                'Archive (${_selectedRecordIds.length})',
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Cancel selection',
+                              onPressed: _toggleSelectionMode,
+                              icon: const Icon(
+                                Icons.close,
+                                color: AppColors.textOnDark,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+
+              // RECENT EVIDENCE
+
+              _RecentEvidenceList(
+                status: evidence.status,
+                evidenceProvider: evidence,
+                selectionMode: _selectionMode,
+                selectedIds: _selectedRecordIds,
+                onToggleRecord: _toggleRecord,
+              ),
+
+              const SliverToBoxAdapter(
+                child: SizedBox(height: 30),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
+
+// ======================================================
+// DASHBOARD HEADER
+// ======================================================
 
 class _DashboardHeader extends StatelessWidget {
   final String officerName;
@@ -418,7 +490,12 @@ class _DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        gradient: AppColors.headerGradient,
+        gradient: AppColors.glassGradient,
+        border: Border(
+          bottom: BorderSide(
+            color: AppColors.glassBorder,
+          ),
+        ),
         borderRadius: BorderRadius.vertical(
           bottom: Radius.circular(24),
         ),
@@ -463,7 +540,9 @@ class _DashboardHeader extends StatelessWidget {
                   ),
                 ),
               ),
+
               const SizedBox(width: 13),
+
               const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -490,22 +569,27 @@ class _DashboardHeader extends StatelessWidget {
                   ],
                 ),
               ),
+
               IconButton(
                 onPressed: onLogout,
+                tooltip: 'Sign out',
                 icon: const Icon(
                   Icons.logout_rounded,
                   color: Colors.white,
                 ),
-                tooltip: 'Sign out',
               ),
             ],
           ),
+
           const SizedBox(height: 26),
+
           Container(
             height: 1,
             color: Colors.white.withValues(alpha: 0.16),
           ),
+
           const SizedBox(height: 18),
+
           Row(
             children: [
               const Icon(
@@ -513,47 +597,56 @@ class _DashboardHeader extends StatelessWidget {
                 color: AppColors.accentLight,
                 size: 19,
               ),
+
               const SizedBox(width: 9),
+
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       officerName,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),
-                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      rank.isEmpty ? 'Authorized Field Officer' : rank,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.72),
+                      rank.isEmpty
+                          ? 'Authorized Field Officer'
+                          : rank,
+                      style: const TextStyle(
+                        color: AppColors.textMutedOnDark,
                         fontSize: 12,
                       ),
                     ),
                   ],
                 ),
               ),
+
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.negative.withValues(alpha: 0.18),
+                  color: AppColors.negative.withValues(
+                    alpha: 0.18,
+                  ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: AppColors.negative.withValues(alpha: 0.5),
+                    color: AppColors.successOnDark.withValues(
+                      alpha: 0.35,
+                    ),
                   ),
                 ),
                 child: const Text(
                   'OFFICER SESSION',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.successOnDark,
                     fontSize: 9,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
@@ -567,6 +660,10 @@ class _DashboardHeader extends StatelessWidget {
     );
   }
 }
+
+// ======================================================
+// GLASS STATISTICS CARD
+// ======================================================
 
 class _StatCard extends StatelessWidget {
   final IconData icon;
@@ -583,126 +680,158 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 1,
-      color: AppColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
-        side: const BorderSide(color: AppColors.border),
+    return GlassCard(
+      borderRadius: 15,
+      padding: const EdgeInsets.symmetric(
+        vertical: 17,
+        horizontal: 8,
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 17,
-          horizontal: 8,
-        ),
-        child: Column(
-          children: [
-            Container(
-              height: 36,
-              width: 36,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(11),
-              ),
-              child: Icon(icon, color: color, size: 20),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              value,
-              style: const TextStyle(
-                fontWeight: FontWeight.w900,
-                fontSize: 23,
-                color: AppColors.textPrimary,
+      child: Column(
+        children: [
+          Container(
+            height: 36,
+            width: 36,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(11),
+              border: Border.all(
+                color: color.withValues(alpha: 0.20),
               ),
             ),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 10,
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w600,
-              ),
+            child: Icon(
+              icon,
+              color: color,
+              size: 20,
             ),
-          ],
-        ),
+          ),
+
+          const SizedBox(height: 10),
+
+          Text(
+            value,
+            style: const TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 23,
+              color: AppColors.textOnDark,
+            ),
+          ),
+
+          const SizedBox(height: 3),
+
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 10,
+              color: AppColors.textMutedOnDark,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
 }
+
+// ======================================================
+// GOLD EVIDENCE CAPTURE BUTTON
+// ======================================================
 
 class _NewCaptureCta extends StatelessWidget {
   final VoidCallback onTap;
 
-  const _NewCaptureCta({required this.onTap});
+  const _NewCaptureCta({
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.primary,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
+    return Container(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(19),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppColors.accent.withValues(alpha: 0.35),
-            ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.accent.withValues(alpha: 0.15),
+            blurRadius: 20,
+            offset: const Offset(0, 5),
           ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(13),
-                decoration: BoxDecoration(
-                  color: AppColors.accent.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: const Icon(
-                  Icons.add_a_photo_rounded,
-                  color: AppColors.accentLight,
-                  size: 25,
-                ),
-              ),
-              const SizedBox(width: 15),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'New Evidence Capture',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 15,
+        ],
+      ),
+      child: Material(
+        color: AppColors.accent,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: AppColors.goldGradient,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(19),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(13),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryDark.withValues(
+                        alpha: 0.10,
                       ),
+                      borderRadius: BorderRadius.circular(13),
                     ),
-                    SizedBox(height: 5),
-                    Text(
-                      'Start a new field evidence record',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 11.5,
-                      ),
+                    child: const Icon(
+                      Icons.add_a_photo_rounded,
+                      color: AppColors.primaryDark,
+                      size: 25,
                     ),
-                  ],
-                ),
+                  ),
+
+                  const SizedBox(width: 15),
+
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'New Evidence Capture',
+                          style: TextStyle(
+                            color: AppColors.primaryDark,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                          ),
+                        ),
+                        SizedBox(height: 5),
+                        Text(
+                          'Start a new field evidence record',
+                          style: TextStyle(
+                            color: AppColors.primaryDark,
+                            fontSize: 11.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: AppColors.primaryDark,
+                    size: 17,
+                  ),
+                ],
               ),
-              const Icon(
-                Icons.arrow_forward_ios_rounded,
-                color: AppColors.accentLight,
-                size: 17,
-              ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
 }
+
+// ======================================================
+// RECENT EVIDENCE LIST
+// ======================================================
 
 class _RecentEvidenceList extends StatelessWidget {
   final LoadStatus status;
@@ -727,7 +856,7 @@ class _RecentEvidenceList extends StatelessWidget {
           padding: EdgeInsets.symmetric(vertical: 40),
           child: Center(
             child: CircularProgressIndicator(
-              color: AppColors.primary,
+              color: AppColors.accentLight,
             ),
           ),
         ),
@@ -736,10 +865,16 @@ class _RecentEvidenceList extends StatelessWidget {
 
     if (status == LoadStatus.error) {
       return SliverToBoxAdapter(
-        child: ErrorView(
-          message: evidenceProvider.errorMessage ??
-              'Could not load evidence records.',
-          onRetry: () => evidenceProvider.load(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Card(
+            color: AppColors.surface,
+            child: ErrorView(
+              message: evidenceProvider.errorMessage ??
+                  'Could not load evidence records.',
+              onRetry: () => evidenceProvider.load(),
+            ),
+          ),
         ),
       );
     }
@@ -750,40 +885,39 @@ class _RecentEvidenceList extends StatelessWidget {
       return SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Container(
-            width: double.infinity,
+          child: GlassCard(
+            borderRadius: 16,
             padding: const EdgeInsets.symmetric(
               horizontal: 20,
               vertical: 32,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
             ),
             child: const Column(
               children: [
                 Icon(
                   Icons.inventory_2_outlined,
                   size: 42,
-                  color: AppColors.textSecondary,
+                  color: AppColors.accentLight,
                 ),
+
                 SizedBox(height: 12),
+
                 Text(
                   'No Evidence Yet',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOnDark,
                   ),
                 ),
+
                 SizedBox(height: 6),
+
                 Text(
                   'Records captured in the field will appear here for quick review.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textMutedOnDark,
                   ),
                 ),
               ],
@@ -808,9 +942,16 @@ class _RecentEvidenceList extends StatelessWidget {
                   if (selectionMode)
                     Checkbox(
                       value: isSelected,
-                      activeColor: AppColors.primary,
-                      onChanged: (_) => onToggleRecord(record.id),
+                      activeColor: AppColors.accent,
+                      checkColor: AppColors.primaryDark,
+                      side: const BorderSide(
+                        color: AppColors.textMutedOnDark,
+                      ),
+                      onChanged: (_) {
+                        onToggleRecord(record.id);
+                      },
                     ),
+
                   Expanded(
                     child: EvidenceCard(
                       record: record,
@@ -820,7 +961,9 @@ class _RecentEvidenceList extends StatelessWidget {
                         } else {
                           Navigator.of(context).push(
                             SlideFadeRoute(
-                              page: EvidenceDetailScreen(record: record),
+                              page: EvidenceDetailScreen(
+                                record: record,
+                              ),
                             ),
                           );
                         }
