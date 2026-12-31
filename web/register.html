@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="description" content="FIELDTRACE Officer Registration - Digital Field Drug Evidence Management System.">
+  <title>FIELDTRACE | Officer Registration</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0b2545',
+              dark: '#071a31',
+              light: '#143866'
+            },
+            gold: {
+              DEFAULT: '#deb247',
+              hover: '#cfa236',
+              soft: '#f8eed0'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 20px 45px -15px rgba(11,37,69,.14), 0 4px 12px -2px rgba(11,37,69,.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: Inter, sans-serif;
+    }
+
+    .navy-grid {
+      background-color: #0b2545;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(222,178,71,.13), transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(20,56,102,.55), transparent 50%),
+        linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    .fade-in {
+      animation: fadeIn .3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input, select {
+      transition: all .2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0b2545;
+      box-shadow: 0 0 0 3px rgba(222,178,71,.25);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- LEFT BRAND PANEL -->
+  <aside class="hidden lg:flex lg:w-[42%] navy-grid text-white flex-col justify-between p-10 xl:p-12 relative overflow-hidden">
+
+    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold via-yellow-200 to-gold"></div>
+
+    <div class="flex items-center justify-between">
+      <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs tracking-wide">
+        <span class="text-emerald-400">●</span> FIELDTRACE OFFICER PORTAL
+      </span>
+      <span class="text-xs text-slate-300 tracking-widest">v1.0</span>
+    </div>
+
+    <div class="my-auto max-w-md py-8">
+
+      <div class="inline-flex items-center justify-center rounded-2xl bg-[#e1e4e8] p-5 shadow-2xl border-2 border-gold/60 mb-8">
+        <img
+          src="fieldtrace-logo.png"
+          alt="FIELDTRACE Logo"
+          class="w-64 xl:w-72 h-auto max-h-44 object-contain"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+        >
+        <div id="logo-fallback" class="hidden text-navy font-extrabold text-3xl px-5 py-8">
+          FIELDTRACE
+        </div>
+      </div>
+
+      <h1 class="text-4xl font-extrabold tracking-tight mb-3">
+        FIELD<span class="text-gold">TRACE</span>
+      </h1>
+
+      <p class="text-lg text-slate-200 font-medium mb-5">
+        DIGITAL FIELD DRUG EVIDENCE MANAGEMENT SYSTEM
+      </p>
+
+      <p class="text-sm text-slate-300 leading-relaxed mb-8">
+        A digital evidence management and chain-of-custody companion designed for authorized field officers.
+      </p>
+
+      <div class="space-y-4">
+
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white/[0.06] border border-white/10">
+          <div class="w-9 h-9 flex-shrink-0 rounded-lg bg-gold/15 text-gold flex items-center justify-center">
+            <span class="text-lg">✓</span>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold">Evidence Documentation</h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Record field evidence and maintain structured case information.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white/[0.06] border border-white/10">
+          <div class="w-9 h-9 flex-shrink-0 rounded-lg bg-gold/15 text-gold flex items-center justify-center">
+            <span class="text-lg">⌁</span>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold">Chain of Custody</h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Organize evidence records for documented forensic handoff.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white/[0.06] border border-white/10">
+          <div class="w-9 h-9 flex-shrink-0 rounded-lg bg-gold/15 text-gold flex items-center justify-center">
+            <span class="text-lg">⌑</span>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold">Evidence Integrity</h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Support evidence integrity checks and case identification.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-4 flex justify-between text-xs text-slate-400">
+      <span>FIELDTRACE Evidence Management</span>
+      <span class="text-gold">NAVY • GOLD</span>
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL -->
+  <main class="flex-1 flex flex-col justify-center items-center p-4 sm:p-8 lg:p-10 bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 relative">
+
+    <div class="lg:hidden absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy via-gold to-navy"></div>
+
+    <!-- MOBILE BRAND -->
+    <div class="lg:hidden flex flex-col items-center text-center mb-6 mt-4">
+      <div class="bg-[#e1e4e8] rounded-xl p-3 border border-slate-300 shadow-sm mb-3">
+        <img src="fieldtrace-logo.png" alt="FIELDTRACE Logo" class="h-16 w-auto object-contain">
+      </div>
+      <h1 class="text-2xl font-extrabold text-navy">
+        FIELD<span class="text-yellow-600">TRACE</span>
+      </h1>
+      <p class="text-xs text-slate-500 mt-1">
+        DIGITAL FIELD DRUG EVIDENCE MANAGEMENT SYSTEM
+      </p>
+    </div>
+
+    <!-- REGISTRATION CARD -->
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-card border border-slate-200 overflow-hidden">
+
+      <div class="h-1.5 bg-navy"></div>
+
+      <section class="p-6 sm:p-8 fade-in">
+
+        <!-- REGISTRATION SECTION -->
+        <div id="registration-section">
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-7">
+            <div>
+              <h2 class="text-2xl font-bold text-navy">Officer Registration</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Enter your officer and departmental details.
+              </p>
+            </div>
+
+            <span class="self-start px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold uppercase tracking-wider">
+              Officer Onboarding
+            </span>
+          </div>
+
+          <div id="form-error" role="alert"
+            class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+            <span id="form-error-text"></span>
+          </div>
+
+          <form id="register-form" novalidate class="space-y-5">
+
+            <!-- OFFICER IDENTITY -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">
+                01 — Officer Identity
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                  <label for="full-name" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Full Name *
+                  </label>
+                  <input id="full-name" type="text" autocomplete="name"
+                    placeholder="e.g. Arjun Rao" required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm">
+                </div>
+
+                <div>
+                  <label for="badge-id" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Badge / KGID Number *
+                  </label>
+                  <input id="badge-id" type="text" placeholder="e.g. KSP-48219"
+                    required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm uppercase font-mono">
+                </div>
+
+              </div>
+            </div>
+
+            <!-- CONTACT -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">
+                02 — Departmental Contact
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                  <label for="official-email" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Official Email *
+                  </label>
+                  <input id="official-email" type="email" autocomplete="email"
+                    placeholder="officer@ksp.gov.in" required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm">
+                </div>
+
+                <div>
+                  <label for="phone-number" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Phone Number *
+                  </label>
+                  <input id="phone-number" type="tel" autocomplete="tel"
+                    placeholder="+91 98450 12345" required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm">
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ASSIGNMENT -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">
+                03 — Departmental Assignment
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                  <label for="rank-role" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Rank / Role *
+                  </label>
+                  <select id="rank-role" required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm">
+                    <option value="">Select rank or role</option>
+                    <option value="Constable">Constable</option>
+                    <option value="Sub-Inspector (SI)">Sub-Inspector (SI)</option>
+                    <option value="Inspector">Inspector</option>
+                    <option value="DySP / ACP">DySP / ACP</option>
+                    <option value="Forensic Analyst">Forensic Analyst</option>
+                    <option value="Evidence Custodian">Evidence Custodian</option>
+                    <option value="Admin">Admin</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="station-code" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Station / Unit Code *
+                  </label>
+                  <input id="station-code" type="text"
+                    placeholder="e.g. BLR-CEN-01" required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm uppercase font-mono">
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="pt-1 border-t border-slate-200">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-navy mt-4 mb-3">
+                04 — Security Credentials
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                  <label for="password" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Password *
+                  </label>
+                  <div class="relative">
+                    <input id="password" type="password"
+                      autocomplete="new-password" placeholder="Create password"
+                      required oninput="updatePasswordStrength(this.value)"
+                      class="w-full px-3.5 py-3 pr-12 rounded-xl border border-slate-300 bg-slate-50 text-sm">
+                    <button type="button" onclick="togglePassword('password', this)"
+                      class="absolute right-3 top-3 text-xs font-semibold text-navy">
+                      SHOW
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="confirm-password" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Confirm Password *
+                  </label>
+                  <div class="relative">
+                    <input id="confirm-password" type="password"
+                      autocomplete="new-password" placeholder="Re-enter password"
+                      required
+                      class="w-full px-3.5 py-3 pr-12 rounded-xl border border-slate-300 bg-slate-50 text-sm">
+                    <button type="button" onclick="togglePassword('confirm-password', this)"
+                      class="absolute right-3 top-3 text-xs font-semibold text-navy">
+                      SHOW
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="mt-3">
+                <div class="flex justify-between text-[11px] mb-1.5">
+                  <span class="text-slate-500">Password Strength</span>
+                  <span id="strength-label" class="font-bold text-slate-400">
+                    Enter a password
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5 h-1.5">
+                  <div id="strength-bar-1" class="rounded-full bg-slate-200"></div>
+                  <div id="strength-bar-2" class="rounded-full bg-slate-200"></div>
+                  <div id="strength-bar-3" class="rounded-full bg-slate-200"></div>
+                </div>
+
+                <p class="text-[11px] text-slate-400 mt-2">
+                  Use at least 8 characters, including uppercase, numbers and symbols.
+                </p>
+              </div>
+            </div>
+
+            <!-- POLICY -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="policy-consent" type="checkbox" required
+                  class="mt-1 w-4 h-4 accent-[#0b2545] flex-shrink-0">
+                <span class="text-xs leading-relaxed text-slate-600">
+                  I agree to follow FIELDTRACE evidence documentation and chain-of-custody procedures. I understand that evidence must be handled and transferred according to applicable departmental procedures.
+                </span>
+              </label>
+            </div>
+
+            <!-- SUBMIT -->
+            <button id="submit-btn" type="submit"
+              class="w-full py-3.5 px-4 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-3">
+
+              <svg id="submit-spinner" class="hidden animate-spin w-5 h-5 text-gold"
+                fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10"
+                  stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor"
+                  d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+
+              <span id="submit-btn-text">Register &amp; Send OTP</span>
+
+              <svg id="submit-arrow" class="w-5 h-5 text-gold"
+                fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+              </svg>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- OTP SECTION -->
+        <div id="otp-section" class="hidden fade-in">
+
+          <div class="text-center mb-7">
+            <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl">
+              ✉
+            </div>
+
+            <h2 class="text-2xl font-bold text-navy">
+              Verify Your Official Email
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-2">
+              Enter the eight-digit verification code sent to:
+            </p>
+
+            <p id="otp-email" class="text-sm font-bold text-navy mt-2 break-all"></p>
+          </div>
+
+          <form id="otp-form" class="space-y-5">
+
+            <div>
+              <label for="email-otp" class="block text-xs font-semibold text-slate-600 mb-2">
+                EMAIL VERIFICATION CODE
+              </label>
+
+              <input
+                id="email-otp"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="8"
+                pattern="[0-9]{8}"
+                placeholder="00000000"
+                required
+                class="w-full px-4 py-4 rounded-xl border border-slate-300 bg-slate-50 text-center text-3xl tracking-[0.5em] font-bold text-navy"
+              >
+            </div>
+
+            <div id="otp-error" role="alert"
+              class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+            </div>
+
+            <div id="otp-success" role="status"
+              class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
+            </div>
+
+            <button
+              id="verify-otp-btn"
+              type="submit"
+              class="w-full py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm shadow-md">
+              Verify OTP &amp; Open Dashboard
+            </button>
+
+          </form>
+
+          <div class="text-center mt-5">
+            <button
+              id="resend-otp-btn"
+              type="button"
+              class="text-sm font-semibold text-navy hover:text-yellow-600">
+              Resend OTP
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-400 text-center mt-5">
+            Do not share your verification code with anyone.
+          </p>
+
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 text-center">
+          <a href="welcome.html" class="text-sm font-semibold text-navy hover:text-yellow-600">
+            ← Back to FIELDTRACE Welcome Page
+          </a>
+        </div>
+
+      </section>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200">
+        <p class="text-[11px] text-slate-500 text-center">
+          FIELDTRACE • Digital Evidence Management &amp; Chain of Custody
+        </p>
+      </div>
+
+    </div>
+
+    <p class="mt-5 text-xs text-slate-500 text-center">
+      © 2026 FIELDTRACE. DIGITAL FIELD DRUG EVIDENCE MANAGEMENT SYSTEM.
+    </p>
+
+  </main>
+</div>
+
+
+<script type="module">
+  import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const supabase = createClient(
+    'https://xsxsdlolxmepwusgxsim.supabase.co',
+    'sb_publishable_E2IactaupZlKCFP8oMsOQA_O-pywCXC'
+  );
+
+  let pendingEmail = '';
+
+  // ERROR MESSAGES
+  function showFormError(message) {
+    const box = document.getElementById('form-error');
+    document.getElementById('form-error-text').textContent = message;
+    box.classList.remove('hidden');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function hideFormError() {
+    document.getElementById('form-error').classList.add('hidden');
+  }
+
+  function showOtpError(message) {
+    const box = document.getElementById('otp-error');
+    box.textContent = message;
+    box.classList.remove('hidden');
+  }
+
+  function clearOtpMessages() {
+    document.getElementById('otp-error').classList.add('hidden');
+    document.getElementById('otp-success').classList.add('hidden');
+  }
+
+  // PASSWORD VISIBILITY
+  window.togglePassword = function(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === 'password') {
+      input.type = 'text';
+      button.textContent = 'HIDE';
+    } else {
+      input.type = 'password';
+      button.textContent = 'SHOW';
+    }
+  };
+
+  // PASSWORD STRENGTH
+  window.updatePasswordStrength = function(password) {
+    const bars = [
+      document.getElementById('strength-bar-1'),
+      document.getElementById('strength-bar-2'),
+      document.getElementById('strength-bar-3')
+    ];
+
+    const label = document.getElementById('strength-label');
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+    if (/\d/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    bars.forEach(bar => {
+      bar.className = 'rounded-full bg-slate-200 transition-colors';
+    });
+
+    if (!password) {
+      label.textContent = 'Enter a password';
+      label.className = 'font-bold text-slate-400';
+    } else if (score <= 1) {
+      bars[0].className = 'rounded-full bg-red-500';
+      label.textContent = 'Weak';
+      label.className = 'font-bold text-red-600';
+    } else if (score <= 3) {
+      bars[0].className = 'rounded-full bg-amber-400';
+      bars[1].className = 'rounded-full bg-amber-400';
+      label.textContent = 'Medium';
+      label.className = 'font-bold text-amber-600';
+    } else {
+      bars.forEach(bar => {
+        bar.className = 'rounded-full bg-emerald-500';
+      });
+      label.textContent = 'Strong';
+      label.className = 'font-bold text-emerald-600';
+    }
+  };
+
+  // LOADING STATES
+  function setRegistrationLoading(loading) {
+    const button = document.getElementById('submit-btn');
+
+    button.disabled = loading;
+    button.classList.toggle('opacity-70', loading);
+    button.classList.toggle('cursor-not-allowed', loading);
+
+    document.getElementById('submit-spinner')
+      .classList.toggle('hidden', !loading);
+
+    document.getElementById('submit-arrow')
+      .classList.toggle('hidden', loading);
+
+    document.getElementById('submit-btn-text').textContent =
+      loading ? 'Creating secure account...' : 'Register & Send OTP';
+  }
+
+  function setOtpLoading(loading) {
+    const button = document.getElementById('verify-otp-btn');
+
+    button.disabled = loading;
+    button.classList.toggle('opacity-70', loading);
+
+    button.textContent = loading
+      ? 'Verifying OTP...'
+      : 'Verify OTP & Open Dashboard';
+  }
+
+  // STEP 1: REGISTER OFFICER
+  document.getElementById('register-form').addEventListener(
+    'submit',
+    async function(event) {
+      event.preventDefault();
+      hideFormError();
+
+      const fullName =
+        document.getElementById('full-name').value.trim();
+
+      const badgeId =
+        document.getElementById('badge-id').value.trim().toUpperCase();
+
+      const email =
+        document.getElementById('official-email').value.trim();
+
+      const phone =
+        document.getElementById('phone-number').value.trim();
+
+      const rankRole =
+        document.getElementById('rank-role').value;
+
+      const stationCode =
+        document.getElementById('station-code').value.trim().toUpperCase();
+
+      const password =
+        document.getElementById('password').value;
+
+      const confirmPassword =
+        document.getElementById('confirm-password').value;
+
+      const consent =
+        document.getElementById('policy-consent').checked;
+
+      if (!fullName || !badgeId || !email || !phone ||
+          !rankRole || !stationCode) {
+        showFormError(
+          'Please complete all officer and departmental details.'
+        );
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormError('Please enter a valid official email address.');
+        return;
+      }
+
+      if (phone.replace(/\D/g, '').length < 10) {
+        showFormError('Please enter a valid phone number.');
+        return;
+      }
+
+      if (password.length < 8) {
+        showFormError('Password must contain at least 8 characters.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showFormError('Your passwords do not match.');
+        return;
+      }
+
+      if (!consent) {
+        showFormError(
+          'Please accept the FIELDTRACE evidence management policy.'
+        );
+        return;
+      }
+
+      setRegistrationLoading(true);
+
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: fullName,
+              badge_number: badgeId,
+              phone_number: phone,
+              rank_role: rankRole,
+              station_code: stationCode
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.user && data.user.identities &&
+            data.user.identities.length === 0) {
+          throw new Error(
+            'An account with this email may already exist.'
+          );
+        }
+
+        pendingEmail = email;
+
+        document.getElementById('otp-email').textContent = email;
+
+        document.getElementById('registration-section')
+          .classList.add('hidden');
+
+        document.getElementById('otp-section')
+          .classList.remove('hidden');
+
+        document.getElementById('email-otp').focus();
+
+      } catch (error) {
+        console.error('FIELDTRACE registration error:', error);
+
+        showFormError(
+          error.message || 'Registration failed. Please try again.'
+        );
+
+      } finally {
+        setRegistrationLoading(false);
+      }
+    }
+  );
+
+  // STEP 2: ACCEPT ONLY eight NUMBERS
+  document.getElementById('email-otp').addEventListener(
+    'input',
+    function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 8);
+      clearOtpMessages();
+    }
+  );
+
+  // STEP 3: VERIFY OTP AND OPEN FLUTTER DASHBOARD
+  document.getElementById('otp-form').addEventListener(
+    'submit',
+    async function(event) {
+      event.preventDefault();
+      clearOtpMessages();
+
+      const token =
+        document.getElementById('email-otp').value.trim();
+
+      if (!pendingEmail) {
+        showOtpError(
+          'Registration email was not found. Please restart registration.'
+        );
+        return;
+      }
+
+     if (!/^\d{8}$/.test(token)) { 
+        showOtpError(
+          'Please enter the complete 8-digit verification code.'
+        );
+        return;
+      }
+
+      setOtpLoading(true);
+
+      try {
+        const { data, error } = await supabase.auth.verifyOtp({
+          email: pendingEmail,
+          token: token,
+          type: 'signup'
+        });
+
+        if (error) throw error;
+
+        if (!data.session) {
+          throw new Error(
+            'Email verified, but no authenticated session was returned. Please sign in.'
+          );
+        }
+
+        document.getElementById('otp-success').textContent =
+          'Email verified successfully! Opening FIELDTRACE dashboard...';
+
+        document.getElementById('otp-success')
+          .classList.remove('hidden');
+
+        // Open Flutter directly after successful verification.
+        setTimeout(() => {
+          window.location.replace(
+            new URL('index.html', window.location.href).href
+          );
+        }, 900);
+
+      } catch (error) {
+        console.error('FIELDTRACE OTP verification error:', error);
+
+        showOtpError(
+          error.message || 'Invalid or expired OTP. Please try again.'
+        );
+
+        setOtpLoading(false);
+      }
+    }
+  );
+
+  // STEP 4: RESEND OTP
+  document.getElementById('resend-otp-btn').addEventListener(
+    'click',
+    async function() {
+      clearOtpMessages();
+
+      if (!pendingEmail) {
+        showOtpError(
+          'Registration email was not found. Please restart registration.'
+        );
+        return;
+      }
+
+      const button = this;
+      button.disabled = true;
+      button.textContent = 'Sending OTP...';
+
+      try {
+        const { error } = await supabase.auth.resend({
+          type: 'signup',
+          email: pendingEmail
+        });
+
+        if (error) throw error;
+
+        document.getElementById('otp-success').textContent =
+          'A new verification code has been sent to your email.';
+
+        document.getElementById('otp-success')
+          .classList.remove('hidden');
+
+      } catch (error) {
+        console.error('FIELDTRACE resend OTP error:', error);
+
+        showOtpError(
+          error.message || 'Unable to resend OTP. Please try again later.'
+        );
+
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Resend OTP';
+      }
+    }
+  );
+</script>
+
+
+</body>
+</html>
