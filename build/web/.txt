@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <meta name="description"
+    content="FIELDTRACE - DIGITAL FIELD DRUG EVIDENCE MANAGEMENT SYSTEM for evidence management and chain of custody.">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="theme-color" content="#0B172A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="FIELDTRACE">
+
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>FIELDTRACE</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0B172A;
+    }
+
+    #fieldtrace-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0B172A;
+      color: #FFFFFF;
+      font-family: Arial, sans-serif;
+      transition: opacity 0.5s ease;
+    }
+
+    #fieldtrace-splash img {
+      width: min(85vw, 380px);
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 30px;
+    }
+
+    .loading-line {
+      width: 145px;
+      height: 4px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #243A55;
+    }
+
+    .loading-line::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: #19D6B0;
+      border-radius: 10px;
+      animation: loading 1.2s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+
+    #fieldtrace-splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="fieldtrace-splash">
+    <img
+      src="icons/FIELDTRACE_India_Inspired_Brand_Assets/fieldtrace-logo.png"
+      alt="FIELDTRACE logo">
+
+    <div class="loading-line"></div>
+  </div>
+
+ <script>
+  const splash = document.getElementById('fieldtrace-splash');
+
+  function hideSplash() {
+    if (!splash) return;
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 500);
+  }
+
+  window.addEventListener('flutter-first-frame', hideSplash, { once: true });
+
+  // Safety net if Flutter fails to boot on a poor connection
+  setTimeout(() => {
+    if (document.body.contains(splash)) {
+      const msg = document.createElement('p');
+      msg.textContent = 'Still loading... Check your connection or refresh.';
+      msg.style.cssText = 'font-size:13px; color:#94A3B8; margin-top:16px;';
+      splash.appendChild(msg);
+    }
+  }, 15000);
+</script>
+
+  <script src="flutter_bootstrap.js" async></script>
+
+</body>
+</html>
+
+
+
+
+
+
+{
+  "name": "FIELDTRACE - DIGITAL FIELD DRUG EVIDENCE MANAGEMENT SYSTEM",
+  "short_name": "FIELDTRACE",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0B172A",
+  "theme_color": "#0B172A",
+  "description": "Offline-first digital evidence management and chain-of-custody companion for authorized field officers.",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
+
